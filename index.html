@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="description" content="A fast-startup, offline-first freehand whiteboard." />
+    <meta name="theme-color" content="#fbfaf8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>blanctab</title>
+    <script>
+      // Resolve the theme before first paint to avoid a white flash in dark mode.
+      (function () {
+        try {
+          var t = localStorage.getItem('blanctab:theme');
+          if (t !== 'light' && t !== 'dark') {
+            t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      html, body { margin: 0; height: 100%; background: #fbfaf8; }
+      html[data-theme='dark'], html[data-theme='dark'] body { background: #18181b; }
+    </style>
+  </head>
+  <body>
+    <canvas id="committed" aria-hidden="true"></canvas>
+    <canvas id="active" aria-label="Drawing canvas"></canvas>
+    <div id="ui"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
